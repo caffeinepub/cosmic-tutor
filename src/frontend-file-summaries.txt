@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component with tabbed navigation for Solar System, Black Holes, Stars, and Progress views, plus header with logo, AI tutor toggle, and login button.",
+  "frontend/src/content/cosmicKnowledge.ts": "Structured knowledge base containing all educational content about the Solar System, Black Holes, and Stars organized into sections and subsections.",
+  "frontend/src/content/activities.ts": "Quiz questions (6 per topic) and flashcard definitions for all three cosmic topics, derived from the knowledge base content.",
+  "frontend/src/features/learn/LearnSection.tsx": "Reusable learning content renderer that displays structured topic information with activity buttons for quizzes and flashcards.",
+  "frontend/src/features/quiz/TopicQuiz.tsx": "Interactive quiz component with multiple-choice questions, immediate feedback, score tracking, and backend/session storage integration.",
+  "frontend/src/features/flashcards/TopicFlashcards.tsx": "Flashcard study interface with flip animation, term/definition display, and navigation between cards.",
+  "frontend/src/features/tutor/TutorChat.tsx": "Chat-style AI tutor interface with message history, user input, and integration with the local retrieval system.",
+  "frontend/src/features/tutor/retrieval.ts": "Local keyword-based retrieval system that searches the knowledge base and returns relevant content snippets without external AI APIs.",
+  "frontend/src/features/progress/ProgressView.tsx": "Progress dashboard showing best scores per topic and recent quiz attempts, with graceful handling of unauthenticated state.",
+  "frontend/src/features/auth/LoginButton.tsx": "Internet Identity login/logout button with proper state management and query cache clearing.",
+  "frontend/src/features/auth/ProfileSetupDialog.tsx": "First-time user profile setup dialog that appears after login when no profile exists, preventing modal flash.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations (user profiles, quiz attempts, progress) with session storage fallback for unauthenticated users.",
+  "frontend/src/index.css": "Global styles with OKLCH-based cosmic theme using amber/gold primary colors and deep space dark mode palette.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended color tokens, custom radius, Inter font family, and animation utilities."
+}

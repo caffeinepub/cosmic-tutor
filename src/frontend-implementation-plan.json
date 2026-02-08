@@ -1,0 +1,190 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Cosmic Tutor (Frontend): single-page cosmic learning + local AI tutor + activities + progress UI + theme/assets",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build the core single-page learning UI with three top-level sections (Solar System, Black Holes, Stars) and render the user-provided content in a structured, readable format embedded in-app.",
+      "acceptanceCriteria": [
+        "The UI includes three top-level sections/pages/tabs: Solar System, Black Holes, Stars.",
+        "Each section presents the provided content in a readable, structured format (headings, bullet lists, callouts).",
+        "All user-facing text is in English.",
+        "No external content sources are required for the app to function (the provided content is included in-app)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/cosmicKnowledge.ts",
+          "operation": "create",
+          "description": "Create the in-app knowledge base module containing ONLY the exact informational content provided by the user for Solar System, Black Holes, and Stars (no external sources), structured for rendering (sections, headings, bullets, callouts)."
+        },
+        {
+          "path": "frontend/src/features/learn/LearnSection.tsx",
+          "operation": "create",
+          "description": "Implement a reusable content renderer for a topic section (headings, bullet lists, callouts) that consumes the structured knowledge base from frontend/src/content/cosmicKnowledge.ts."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page Cosmic Tutor shell with three top-level tabs/sections (Solar System, Black Holes, Stars) and mount the LearnSection for each topic so the content is navigable and readable."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement an in-app, chat-like 'AI Tutor' Q&A that answers by retrieving and summarizing relevant snippets from the built-in knowledge base only (no external AI).",
+      "acceptanceCriteria": [
+        "The UI provides an input box and displays a conversational history (user message + tutor response).",
+        "Answers are derived from the provided content only (e.g., keyword/topic matching + snippet selection + short summary).",
+        "If the question cannot be matched to the content, the tutor responds with a clear fallback like 'I can answer questions about the Solar System, Black Holes, and Stars—try asking about planets, event horizons, or star life cycles.'",
+        "No third-party AI services are used."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/tutor/retrieval.ts",
+          "operation": "create",
+          "description": "Implement local retrieval logic (keyword/topic matching + snippet selection + short summary composition) that uses ONLY frontend/src/content/cosmicKnowledge.ts and returns a fallback response when no match is found."
+        },
+        {
+          "path": "frontend/src/features/tutor/TutorChat.tsx",
+          "operation": "create",
+          "description": "Create the chat-like UI (input, send action, conversational history rendering) that calls the local retrieval helper and clearly labels responses as the tutor."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the TutorChat into the single-page interface (as a persistent panel or per-topic embedded area) so users can ask questions from anywhere in the learning experience."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add interactive learning activities per topic: multi-choice quiz mode (>=5 questions per topic) and flashcards for key terms with flip + navigation.",
+      "acceptanceCriteria": [
+        "Each topic has a 'Quiz' entry point and a 'Flashcards' entry point.",
+        "Quiz: at least 5 questions per topic, each with 4 answer options, immediate feedback, and a final score summary.",
+        "Flashcards: users can flip cards to reveal answers and navigate next/previous.",
+        "All questions/answers are consistent with the provided content."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/activities.ts",
+          "operation": "create",
+          "description": "Define quiz question banks (>=5 per topic, 4 options each, correct answer + explanation) and flashcard decks (term + definition) derived strictly from frontend/src/content/cosmicKnowledge.ts."
+        },
+        {
+          "path": "frontend/src/features/quiz/TopicQuiz.tsx",
+          "operation": "create",
+          "description": "Implement per-topic quiz UI with question progression, 4-option multiple choice, immediate correctness feedback, and a final score summary."
+        },
+        {
+          "path": "frontend/src/features/flashcards/TopicFlashcards.tsx",
+          "operation": "create",
+          "description": "Implement flashcards UI with flip-to-reveal and next/previous navigation, scoped per topic deck."
+        },
+        {
+          "path": "frontend/src/features/learn/TopicActivitiesBar.tsx",
+          "operation": "create",
+          "description": "Add per-topic entry points ('Quiz' and 'Flashcards') that toggle within the topic view without introducing new top-level routes."
+        },
+        {
+          "path": "frontend/src/features/learn/LearnSection.tsx",
+          "operation": "modify",
+          "description": "Wire TopicActivitiesBar, TopicQuiz, and TopicFlashcards into each topic section so each topic exposes both activities and can return to reading mode."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Provide a Progress view that summarizes recent and best quiz scores per topic; persist progress when authenticated and gracefully degrade to session-only state when not authenticated.",
+      "acceptanceCriteria": [
+        "Backend exposes methods to save a quiz result and fetch quiz history/aggregates for the current user.",
+        "Frontend shows a Progress view with at least: latest attempt per topic and best score per topic.",
+        "If the user is not authenticated (no principal available), the app still runs but progress persistence gracefully degrades (e.g., shows a prompt to sign in or uses session-only state)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/progress/useProgress.ts",
+          "operation": "create",
+          "description": "Create frontend progress hooks that: (1) when authenticated, call backendInterface methods (recordQuizAttempt, getUserQuizProgress, getBestScoresPerTopic) via the existing actor hook; (2) when not authenticated, store/fetch attempts in session-only state (e.g., sessionStorage) and return equivalent aggregates for the Progress view."
+        },
+        {
+          "path": "frontend/src/features/progress/ProgressView.tsx",
+          "operation": "create",
+          "description": "Implement the Progress UI showing latest attempt per topic and best score per topic, plus a clear sign-in prompt/message when running in session-only mode."
+        },
+        {
+          "path": "frontend/src/features/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Add a login/logout button using the selected 'authorization' component’s frontend guidance (Internet Identity via useInternetIdentity). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Add first-login profile setup (ask for name, call getCallerUserProfile/saveCallerUserProfile) following the selected 'authorization' component’s guidance to prevent modal flash. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/quiz/TopicQuiz.tsx",
+          "operation": "modify",
+          "description": "On quiz completion, call the progress recorder (authenticated: backendInterface.recordQuizAttempt; unauthenticated: session-only persistence) so results appear in the Progress view."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Progress view into the single-page navigation and place LoginButton + ProfileSetupDialog in the app shell (e.g., header) to support optional authentication for persistence. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply a cohesive, accessible Cosmic Tutor theme (space/science inspired) across all views; avoid blue/purple as primary colors; ensure responsive layout.",
+      "acceptanceCriteria": [
+        "A consistent theme is applied across all views (header/navigation/cards/buttons/typography).",
+        "Primary colors are not blue/purple; the UI remains legible with good contrast.",
+        "Layout is responsive for mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styling (Tailwind base + CSS variables) for a space/science theme with high-contrast dark surfaces and a non-blue/purple primary accent (e.g., amber/solar gold), ensuring readable typography and accessible contrast."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust theme tokens (colors/radius/typography as needed) to support the Cosmic Tutor theme and responsive layout while keeping primary colors non-blue/purple."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout patterns (header, content container, cards/buttons typography) across sections, and ensure responsive behavior on mobile/desktop using Tailwind utilities."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Include generated static images (logo + hero/background) under frontend/public/assets/generated and render them in the UI (logo in header; hero/background in top section with readable text).",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced by the UI.",
+        "The app shows the logo in the header and uses the hero/background image in the landing/top section without breaking readability of text (e.g., overlay)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/cosmic-tutor-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static image asset: frontend/public/assets/generated/cosmic-tutor-logo.dim_512x512.png (Cosmic Tutor logo)."
+        },
+        {
+          "path": "frontend/public/assets/generated/cosmic-hero-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated static image asset: frontend/public/assets/generated/cosmic-hero-bg.dim_1920x1080.png (wide hero background illustration)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/cosmic-tutor-logo.dim_512x512.png in the header and use frontend/public/assets/generated/cosmic-hero-bg.dim_1920x1080.png as the top/hero background with an overlay to preserve text readability."
+        }
+      ]
+    }
+  ]
+}

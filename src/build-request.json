@@ -1,0 +1,138 @@
+{
+  "kind": "build_request",
+  "title": "Cosmic Tutor: AI-style learning app for Solar System, Black Holes, and Stars",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the Cosmic Tutor app core experience: a single-page learning interface that teaches (1) the Solar System, (2) Black Holes, and (3) Stars using the exact informational content provided by the user (including planet facts, black hole key components/types/examples/weird physics, and star lifecycle/classification/records).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an app of ai on the topic cosmic tutor with information ... The solar system ... Black holes ... Stars ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The UI includes three top-level sections/pages/tabs: Solar System, Black Holes, Stars.",
+        "Each section presents the provided content in a readable, structured format (headings, bullet lists, callouts).",
+        "All user-facing text is in English.",
+        "No external content sources are required for the app to function (the provided content is included in-app)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement an 'AI Tutor' interaction that answers user questions using only the provided knowledge base content: provide a chat-like Q&A box where a user can type a question and receive a best-match answer by retrieving and summarizing the most relevant snippets from the built-in content (no external LLM/API calls).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an app of ai on the topic cosmic tutor with information ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The UI provides an input box and displays a conversational history (user message + tutor response).",
+        "Answers are derived from the provided content only (e.g., keyword/topic matching + snippet selection + short summary).",
+        "If the question cannot be matched to the content, the tutor responds with a clear fallback like 'I can answer questions about the Solar System, Black Holes, and Stars—try asking about planets, event horizons, or star life cycles.'",
+        "No third-party AI services are used."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add interactive learning activities: (a) a quiz mode per topic (Solar System / Black Holes / Stars) that asks multiple-choice questions derived from the provided facts, and (b) flashcards for key terms (e.g., event horizon, accretion disk, Kuiper Belt, main sequence).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each topic has a 'Quiz' entry point and a 'Flashcards' entry point.",
+        "Quiz: at least 5 questions per topic, each with 4 answer options, immediate feedback, and a final score summary.",
+        "Flashcards: users can flip cards to reveal answers and navigate next/previous.",
+        "All questions/answers are consistent with the provided content."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Persist user learning progress on the backend: store per-user quiz attempts (topic, score, timestamp) and optionally flashcard completion counts; show a simple 'Progress' view summarizing recent scores and best score per topic.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes methods to save a quiz result and fetch quiz history/aggregates for the current user.",
+        "Frontend shows a Progress view with at least: latest attempt per topic and best score per topic.",
+        "If the user is not authenticated (no principal available), the app still runs but progress persistence gracefully degrades (e.g., shows a prompt to sign in or uses session-only state)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add one coherent visual theme for 'Cosmic Tutor' and apply it consistently (colors, typography, layout, and components). Avoid blue & purple as primary colors. The theme should feel space/science inspired and be accessible (contrast, readable font sizes).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent theme is applied across all views (header/navigation/cards/buttons/typography).",
+        "Primary colors are not blue/purple; the UI remains legible with good contrast.",
+        "Layout is responsive for mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Generate and include required static images for the app (logo + hero/background) and render them from the frontend static assets directory (do not serve generated images from the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced by the UI.",
+        "The app shows the logo in the header and uses the hero/background image in the landing/top section without breaking readability of text (e.g., overlay)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for any user-facing text.",
+    "Do not use external LLM/AI APIs; the 'AI tutor' behavior must be implemented using the provided content only.",
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not modify files under frontend/src/components/ui or other immutable paths specified by the system context; compose them instead."
+  ],
+  "nonGoals": [
+    "Pulling live data from NASA, JPL, Space.com, or other external websites/APIs.",
+    "Real-time chat or WebSocket-based features.",
+    "Third-party authentication providers (only Internet Identity is allowed, and only if needed for progress).",
+    "3D solar system simulation (not requested)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Cosmic Tutor logo, minimalist space/science mark with star + orbit motif, dark background friendly (cosmic-tutor-logo.dim_512x512.png)",
+      "Wide hero background illustration of a stylized solar system with subtle stars/nebula, high contrast safe area for text (cosmic-hero-bg.dim_1920x1080.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [
+      "Build an AI-style educational app called Cosmic Tutor that teaches Solar System, Black Holes, and Stars using provided content."
+    ],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "User-facing text must be English."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

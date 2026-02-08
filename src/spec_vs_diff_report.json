@@ -1,0 +1,64 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T12:20:15.662Z",
+  "summary": "Diff implements a tabbed Cosmic Tutor SPA with Solar System/Black Holes/Stars learning content, local keyword-based “AI Tutor” Q&A, quizzes and flashcards per topic, and a Progress view with backend persistence plus unauthenticated sessionStorage fallback. Some extra auth/profile/access-control plumbing appears beyond the BuildRequest. Static generated images are referenced but the diff summary does not explicitly show the image files under the required public assets path.",
+  "missing_requirements": [
+    {
+      "id": "REQ-6",
+      "requirement": "Generate and include required static images for the app (logo + hero/background) under frontend/public/assets/generated and reference them from the UI.",
+      "reason": "The UI references the required generated image paths, but the diff summary does not show the actual image files being added under frontend/public/assets/generated (some added files were omitted due to limits, so this may be present but is not evidenced).",
+      "evidence": [
+        "frontend/src/App.tsx (references /assets/generated/cosmic-tutor-logo.dim_512x512.png and /assets/generated/cosmic-hero-bg.dim_1920x1080.png)",
+        "File diff summary note: \"Omitted files due to limits: added=4\""
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile creation/viewing and a post-login profile setup dialog (name collection).",
+      "reason": "BuildRequest only requires persisting learning progress; it does not request user profiles or onboarding dialog.",
+      "evidence": [
+        "backend/main.mo (UserProfile type, get/save profile methods)",
+        "frontend/src/features/auth/ProfileSetupDialog.tsx",
+        "frontend/src/hooks/useQueries.ts (profile queries/mutations)"
+      ]
+    },
+    {
+      "description": "Custom access-control/admin-token initialization flow using a URL parameter (caffeineAdminToken) and authorization mixins.",
+      "reason": "BuildRequest does not request admin/user role management or secret-token-based access control initialization; it only constrains backend to a single Motoko actor and allows Internet Identity only if needed for progress.",
+      "evidence": [
+        "backend/main.mo (authorization imports, permission checks)",
+        "frontend/src/hooks/useActor.ts (calls _initializeAccessControlWithSecret, reads caffeineAdminToken)",
+        "frontend/src/utils/urlParams.ts (parameter persistence utilities)"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/content/activities.ts",
+    "frontend/src/content/cosmicKnowledge.ts",
+    "frontend/src/features/auth/LoginButton.tsx",
+    "frontend/src/features/auth/ProfileSetupDialog.tsx",
+    "frontend/src/features/flashcards/TopicFlashcards.tsx",
+    "frontend/src/features/learn/LearnSection.tsx",
+    "frontend/src/features/progress/ProgressView.tsx",
+    "frontend/src/features/quiz/TopicQuiz.tsx",
+    "frontend/src/features/tutor/TutorChat.tsx",
+    "frontend/src/features/tutor/retrieval.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

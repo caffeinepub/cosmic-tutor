@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build an AI educational app named \"Cosmic Tutor\" that teaches users about the solar system, black holes, and stars using the provided informational content.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Cosmic Tutor logo, minimalist space/science mark with star + orbit motif, dark background friendly (cosmic-tutor-logo.dim_512x512.png)\n- Wide hero background illustration of a stylized solar system with subtle stars/nebula, high contrast safe area for text (cosmic-hero-bg.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-the-cosmic-tutor-app-core-experience-a-single-page-learning-interface-that-teaches-1-the-solar-system-2-black-holes-and-3-stars-using-the-exact-informational-content-provided-by-the-user-including-planet-facts-black-hole-key-components-types-examples-weird-physics-and-star-lifecycle-classification-records",
+      "title": "Create the Cosmic Tutor app core experience: a single-page learning interface that teaches (1) the Solar System, (2) Black Holes, and (3) Stars using the exact informational content provided by the user (including planet facts, black hole key components/types/examples/weird physics, and star lifecycle/classification/records).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-ai-tutor-interaction-that-answers-user-questions-using-only-the-provided-knowledge-base-content-provide-a-chat-like-q-a-box-where-a-user-can-type-a-question-and-receive-a-best-match-answer-by-retrieving-and-summarizing-the-most-relevant-snippets-from-the-built-in-content-no-external-llm-api-calls",
+      "title": "Implement an 'AI Tutor' interaction that answers user questions using only the provided knowledge base content: provide a chat-like Q&A box where a user can type a question and receive a best-match answer by retrieving and summarizing the most relevant snippets from the built-in content (no external LLM/API calls).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-interactive-learning-activities-a-a-quiz-mode-per-topic-solar-system-black-holes-stars-that-asks-multiple-choice-questions-derived-from-the-provided-facts-and-b-flashcards-for-key-terms-e-g-event-horizon-accretion-disk-kuiper-belt-main-sequence",
+      "title": "Add interactive learning activities: (a) a quiz mode per topic (Solar System / Black Holes / Stars) that asks multiple-choice questions derived from the provided facts, and (b) flashcards for key terms (e.g., event horizon, accretion disk, Kuiper Belt, main sequence).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-persist-user-learning-progress-on-the-backend-store-per-user-quiz-attempts-topic-score-timestamp-and-optionally-flashcard-completion-counts-show-a-simple-progress-view-summarizing-recent-scores-and-best-score-per-topic",
+      "title": "Persist user learning progress on the backend: store per-user quiz attempts (topic, score, timestamp) and optionally flashcard completion counts; show a simple 'Progress' view summarizing recent scores and best score per topic.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-one-coherent-visual-theme-for-cosmic-tutor-and-apply-it-consistently-colors-typography-layout-and-components-avoid-blue-purple-as-primary-colors-the-theme-should-feel-space-science-inspired-and-be-accessible-contrast-readable-font-sizes",
+      "title": "Add one coherent visual theme for 'Cosmic Tutor' and apply it consistently (colors, typography, layout, and components). Avoid blue & purple as primary colors. The theme should feel space/science inspired and be accessible (contrast, readable font sizes).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-images-for-the-app-logo-hero-background-and-render-them-from-the-frontend-static-assets-directory-do-not-serve-generated-images-from-the-backend",
+      "title": "Generate and include required static images for the app (logo + hero/background) and render them from the frontend static assets directory (do not serve generated images from the backend).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create the \"Cosmic Tutor\" AI educational app covering solar system, black holes, and stars content",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Cosmic Tutor",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

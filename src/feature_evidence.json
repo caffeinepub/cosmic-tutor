@@ -1,0 +1,132 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-cosmic-tutor-app-core-experience-a-single-page-learning-interface-that-teaches-1-the-solar-system-2-black-holes-and-3-stars-using-the-exact-informational-content-provided-by-the-user-including-planet-facts-black-hole-key-components-types-examples-weird-physics-and-star-lifecycle-classification-records",
+      "featureTitle": "Create the Cosmic Tutor app core experience: a single-page learning interface that teaches (1) the Solar System, (2) Black Holes, and (3) Stars using the exact informational content provided by the user (including planet facts, black hole key components/types/examples/weird physics, and star lifecycle/classification/records).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/content/cosmicKnowledge.ts",
+        "frontend/src/features/learn/LearnSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-ai-tutor-interaction-that-answers-user-questions-using-only-the-provided-knowledge-base-content-provide-a-chat-like-q-a-box-where-a-user-can-type-a-question-and-receive-a-best-match-answer-by-retrieving-and-summarizing-the-most-relevant-snippets-from-the-built-in-content-no-external-llm-api-calls",
+      "featureTitle": "Implement an 'AI Tutor' interaction that answers user questions using only the provided knowledge base content: provide a chat-like Q&A box where a user can type a question and receive a best-match answer by retrieving and summarizing the most relevant snippets from the built-in content (no external LLM/API calls).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/tutor/TutorChat.tsx",
+        "frontend/src/features/tutor/retrieval.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-interactive-learning-activities-a-a-quiz-mode-per-topic-solar-system-black-holes-stars-that-asks-multiple-choice-questions-derived-from-the-provided-facts-and-b-flashcards-for-key-terms-e-g-event-horizon-accretion-disk-kuiper-belt-main-sequence",
+      "featureTitle": "Add interactive learning activities: (a) a quiz mode per topic (Solar System / Black Holes / Stars) that asks multiple-choice questions derived from the provided facts, and (b) flashcards for key terms (e.g., event horizon, accretion disk, Kuiper Belt, main sequence).",
+      "files": [
+        "frontend/src/content/activities.ts",
+        "frontend/src/features/flashcards/TopicFlashcards.tsx",
+        "frontend/src/features/learn/LearnSection.tsx",
+        "frontend/src/features/quiz/TopicQuiz.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-persist-user-learning-progress-on-the-backend-store-per-user-quiz-attempts-topic-score-timestamp-and-optionally-flashcard-completion-counts-show-a-simple-progress-view-summarizing-recent-scores-and-best-score-per-topic",
+      "featureTitle": "Persist user learning progress on the backend: store per-user quiz attempts (topic, score, timestamp) and optionally flashcard completion counts; show a simple 'Progress' view summarizing recent scores and best score per topic.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/auth/LoginButton.tsx",
+        "frontend/src/features/auth/ProfileSetupDialog.tsx",
+        "frontend/src/features/progress/ProgressView.tsx",
+        "frontend/src/features/quiz/TopicQuiz.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-one-coherent-visual-theme-for-cosmic-tutor-and-apply-it-consistently-colors-typography-layout-and-components-avoid-blue-purple-as-primary-colors-the-theme-should-feel-space-science-inspired-and-be-accessible-contrast-readable-font-sizes",
+      "featureTitle": "Add one coherent visual theme for 'Cosmic Tutor' and apply it consistently (colors, typography, layout, and components). Avoid blue & purple as primary colors. The theme should feel space/science inspired and be accessible (contrast, readable font sizes).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-required-static-images-for-the-app-logo-hero-background-and-render-them-from-the-frontend-static-assets-directory-do-not-serve-generated-images-from-the-backend",
+      "featureTitle": "Generate and include required static images for the app (logo + hero/background) and render them from the frontend static assets directory (do not serve generated images from the backend).",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
